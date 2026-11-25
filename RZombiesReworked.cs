@@ -13,7 +13,7 @@ using Random = UnityEngine.Random;
 
 namespace Oxide.Plugins
 {
-    [Info("RZombies Reworked", "Swishhyy", "1.6.1")]
+    [Info("RZombies Reworked", "Swishhyy", "1.7.0")]
     [Description("Scheduled zombie hordes and monument outbreaks, built on Rust's scarecrow NPC")]
     public class RZombiesReworked : RustPlugin
     {
@@ -1272,19 +1272,19 @@ namespace Oxide.Plugins
             public float LeavesAt = 6.5f;
 
             [JsonProperty("Chance to rise each night (%)")]
-            public float ChancePercent = 35f;
+            public float ChancePercent = 20f;
 
             [JsonProperty("Nights to skip between rises")]
             public int NightsBetween = 0;
 
             [JsonProperty("Zombie count")]
-            public int Count = 40;
+            public int Count = 15;
 
             [JsonProperty("Replace killed zombies")]
             public bool ReplaceKilled = true;
 
             [JsonProperty("Replacement delay (seconds)")]
-            public float ReplacementDelay = 10f;
+            public float ReplacementDelay = 60f;
 
             [JsonProperty("Placement (NearPlayers or Anywhere)")]
             [JsonConverter(typeof(StringEnumConverter))]
@@ -1309,10 +1309,10 @@ namespace Oxide.Plugins
             public string Profile = "walker";
 
             [JsonProperty("Zombies around each player (day)")]
-            public int PerPlayerDay = 10;
+            public int PerPlayerDay = 3;
 
             [JsonProperty("Zombies around each player (night)")]
-            public int PerPlayerNight = 20;
+            public int PerPlayerNight = 7;
 
             [JsonProperty("Night starts (hour 0-24)")]
             public float NightStarts = 19.5f;
@@ -1321,16 +1321,16 @@ namespace Oxide.Plugins
             public float NightEnds = 6.5f;
 
             [JsonProperty("Min spawn distance from player")]
-            public float MinDistance = 40f;
+            public float MinDistance = 60f;
 
             [JsonProperty("Max spawn distance from player")]
-            public float MaxDistance = 100f;
+            public float MaxDistance = 120f;
 
             [JsonProperty("Recycle zombies further than this from their player")]
-            public float RecycleDistance = 160f;
+            public float RecycleDistance = 180f;
 
             [JsonProperty("Respawn delay after kill (seconds)")]
-            public float RespawnDelay = 30f;
+            public float RespawnDelay = 120f;
         }
 
         private sealed class OutbreakConfig
@@ -1342,13 +1342,13 @@ namespace Oxide.Plugins
             public string Profile = "brute";
 
             [JsonProperty("Zombies per monument")]
-            public int PerMonument = 12;
+            public int PerMonument = 5;
 
             [JsonProperty("Spawn radius")]
             public float SpawnRadius = 45f;
 
             [JsonProperty("Only active when a player is within (0 = always)")]
-            public float ActivationRange = 300f;
+            public float ActivationRange = 200f;
 
             [JsonProperty("Empty out after nobody is near for (seconds)")]
             public float EmptyGrace = 90f;
@@ -1357,7 +1357,7 @@ namespace Oxide.Plugins
             public float LeashDistance = 120f;
 
             [JsonProperty("Respawn delay after kill (seconds)")]
-            public float RespawnDelay = 90f;
+            public float RespawnDelay = 300f;
 
             [JsonProperty("Monuments (prefab name contains)", ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public List<string> Monuments = new List<string>
@@ -1409,10 +1409,10 @@ namespace Oxide.Plugins
         private sealed class PerformanceConfig
         {
             [JsonProperty("Spawns per second")]
-            public float SpawnsPerSecond = 10f;
+            public float SpawnsPerSecond = 1f;
 
             [JsonProperty("Max zombies on the server")]
-            public int MaxZombies = 300;
+            public int MaxZombies = 120;
 
             [JsonProperty("Keep spawns this far from bases (0 = off)")]
             public float BuildingClearance = 15f;
